@@ -10,10 +10,6 @@ class MatchFilter {
   int get activeCount => (kind != null ? 1 : 0) + (format != null ? 1 : 0);
 
   bool get isActive => activeCount > 0;
-
-  MatchFilter copyWith({MatchKind? kind, MatchFormat? format}) {
-    return MatchFilter(kind: kind ?? this.kind, format: format ?? this.format);
-  }
 }
 
 List<SportMatch> applyFilter(List<SportMatch> matches, MatchFilter filter) {

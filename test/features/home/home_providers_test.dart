@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matchup/features/home/home_providers.dart';
 import 'package:matchup/features/matches/domain/match_enums.dart';
@@ -74,6 +75,47 @@ void main() {
       final result = filterByTab([mine, others], HomeTab.history, 'u1');
 
       expect(result, [mine, others]);
+    });
+  });
+
+  group('matchFilterProvider', () {
+    test('setKind keeps the current format', () {
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+      final notifier = container.read(matchFilterProvider.notifier);
+
+      notifier.setFormat(MatchFormat.sets);
+      notifier.setKind(MatchKind.ranked);
+
+      final filter = container.read(matchFilterProvider);
+      expect(filter.kind, MatchKind.ranked);
+      expect(filter.format, MatchFormat.sets);
+    });
+
+    test('setKind with null clears the kind filter', () {
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+      final notifier = container.read(matchFilterProvider.notifier);
+
+      notifier.setKind(MatchKind.ranked);
+      notifier.setFormat(MatchFormat.sets);
+      notifier.setKind(null);
+
+      final filter = container.read(matchFilterProvider);
+      expect(filter.kind, isNull);
+      expect(filter.format, MatchFormat.sets);
+    });
+
+    test('reset clears every filter', () {
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+      final notifier = container.read(matchFilterProvider.notifier);
+
+      notifier.setKind(MatchKind.ranked);
+      notifier.setFormat(MatchFormat.sets);
+      notifier.reset();
+
+      expect(container.read(matchFilterProvider).isActive, isFalse);
     });
   });
 }

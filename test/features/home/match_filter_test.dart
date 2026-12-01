@@ -76,14 +76,5 @@ void main() {
       expect(filter.activeCount, 2);
       expect(filter.isActive, isTrue);
     });
-
-    test('copyWith changes only the given field', () {
-      const filter = MatchFilter(kind: MatchKind.ranked);
-
-      final updated = filter.copyWith(format: MatchFormat.sets);
-
-      expect(updated.kind, MatchKind.ranked);
-      expect(updated.format, MatchFormat.sets);
-    });
   });
 }
