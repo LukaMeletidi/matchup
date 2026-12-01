@@ -104,7 +104,8 @@ class _CreateMatchScreenState extends ConsumerState<CreateMatchScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.createMatchTitle)),
       body: SafeArea(
-        child: Center(
+        child: Align(
+          alignment: Alignment.topCenter,
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(24),
             child: ConstrainedBox(
