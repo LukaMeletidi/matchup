@@ -62,6 +62,7 @@ class _MatchHeader extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final materialL10n = MaterialLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
+    final colors = Theme.of(context).colorScheme;
     final time = TimeOfDay.fromDateTime(match.startsAt);
 
     return Container(
@@ -74,19 +75,25 @@ class _MatchHeader extends StatelessWidget {
           Text(
             match.title,
             style: textTheme.headlineSmall?.copyWith(
-              color: Colors.white,
+              color: colors.onPrimary,
               fontWeight: FontWeight.bold,
             ),
           ),
           const SizedBox(height: 8),
           Row(
             children: [
-              const Icon(Icons.place_outlined, size: 18, color: Colors.white70),
+              Icon(
+                Icons.place_outlined,
+                size: 18,
+                color: colors.onPrimary.withValues(alpha: 0.7),
+              ),
               const SizedBox(width: 4),
               Expanded(
                 child: Text(
                   match.venueName,
-                  style: textTheme.bodyLarge?.copyWith(color: Colors.white70),
+                  style: textTheme.bodyLarge?.copyWith(
+                    color: colors.onPrimary.withValues(alpha: 0.7),
+                  ),
                 ),
               ),
             ],
@@ -139,15 +146,17 @@ class _HeaderLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: 20, color: Colors.white),
+        Icon(icon, size: 20, color: colors.onPrimary),
         const SizedBox(width: 6),
         Text(
           text,
           style: Theme.of(context).textTheme.titleMedium
-              ?.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
+              ?.copyWith(color: colors.onPrimary, fontWeight: FontWeight.bold),
         ),
       ],
     );
@@ -162,18 +171,20 @@ class _InfoChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        border: Border.all(color: Colors.white54),
+        border: Border.all(color: colors.onPrimary.withValues(alpha: 0.54)),
         borderRadius: BorderRadius.circular(20),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 16, color: Colors.white),
+          Icon(icon, size: 16, color: colors.onPrimary),
           const SizedBox(width: 6),
-          Text(label, style: const TextStyle(color: Colors.white)),
+          Text(label, style: TextStyle(color: colors.onPrimary)),
         ],
       ),
     );
