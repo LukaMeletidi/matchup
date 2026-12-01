@@ -156,4 +156,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noHistory => 'No past matches yet';
+
+  @override
+  String get filtersTitle => 'Filters';
+
+  @override
+  String get resetFilters => 'Reset';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get noMatchesForFilters => 'No matches for these filters';
 }
