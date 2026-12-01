@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:matchup/core/locale/language_button.dart';
 import 'package:matchup/features/auth/data/auth_repository.dart';
 import 'package:matchup/features/home/filter_sheet.dart';
 import 'package:matchup/features/home/home_providers.dart';
@@ -27,6 +28,7 @@ class HomeScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(l10n.appTitle),
         actions: [
+          const LanguageButton(),
           IconButton(
             icon: const Icon(Icons.logout),
             tooltip: l10n.logout,
