@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:matchup/core/locale/locale_provider.dart';
 import 'package:matchup/core/router/app_router.dart';
 import 'package:matchup/core/theme/app_theme.dart';
 import 'package:matchup/l10n/app_localizations.dart';
@@ -19,6 +20,7 @@ class MatchUpApp extends ConsumerWidget {
         ...GlobalMaterialLocalizations.delegates,
       ],
       supportedLocales: AppLocalizations.supportedLocales,
+      locale: ref.watch(localeProvider),
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: ThemeMode.system,

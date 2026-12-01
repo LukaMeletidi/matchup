@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:matchup/core/locale/language_button.dart';
 import 'package:matchup/features/auth/presentation/auth_controller.dart';
 import 'package:matchup/features/auth/presentation/auth_error_message.dart';
 import 'package:matchup/l10n/app_localizations.dart';
@@ -52,6 +53,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     });
 
     return Scaffold(
+      appBar: AppBar(actions: const [LanguageButton()]),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
