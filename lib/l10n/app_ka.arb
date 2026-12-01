@@ -46,5 +46,9 @@
   "tabMine": "ჩემი",
   "organizerLabel": "ორგანიზატორი",
   "tabHistory": "ისტორია",
-  "noHistory": "გასული მატჩები ჯერ არ გაქვს"
+  "noHistory": "გასული მატჩები ჯერ არ გაქვს",
+  "filtersTitle": "ფილტრები",
+  "resetFilters": "გასუფთავება",
+  "done": "მზადაა",
+  "noMatchesForFilters": "ამ ფილტრებით მატჩები ვერ მოიძებნა"
 }

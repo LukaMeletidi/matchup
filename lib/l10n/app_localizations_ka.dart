@@ -156,4 +156,16 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get noHistory => 'გასული მატჩები ჯერ არ გაქვს';
+
+  @override
+  String get filtersTitle => 'ფილტრები';
+
+  @override
+  String get resetFilters => 'გასუფთავება';
+
+  @override
+  String get done => 'მზადაა';
+
+  @override
+  String get noMatchesForFilters => 'ამ ფილტრებით მატჩები ვერ მოიძებნა';
 }

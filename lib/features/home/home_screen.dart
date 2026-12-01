@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:matchup/features/auth/data/auth_repository.dart';
+import 'package:matchup/features/home/filter_sheet.dart';
 import 'package:matchup/features/home/home_providers.dart';
 import 'package:matchup/features/home/week_strip.dart';
 import 'package:matchup/features/matches/presentation/match_card.dart';
@@ -15,6 +16,12 @@ class HomeScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final matches = ref.watch(visibleMatchesProvider);
     final currentTab = ref.watch(homeTabProvider);
+    final filter = ref.watch(matchFilterProvider);
+    final emptyText = filter.isActive
+        ? l10n.noMatchesForFilters
+        : currentTab == HomeTab.history
+        ? l10n.noHistory
+        : l10n.noMatches;
 
     return Scaffold(
       appBar: AppBar(
@@ -54,6 +61,8 @@ class HomeScreen extends ConsumerWidget {
                           ref.read(homeTabProvider.notifier).select(tab),
                     ),
                   ),
+                const Spacer(),
+                const FilterButton(),
               ],
             ),
           ),
@@ -67,13 +76,7 @@ class HomeScreen extends ConsumerWidget {
               error: (error, stack) => Center(child: Text(l10n.genericError)),
               loading: () => const Center(child: CircularProgressIndicator()),
               data: (items) => items.isEmpty
-                  ? Center(
-                      child: Text(
-                        currentTab == HomeTab.history
-                            ? l10n.noHistory
-                            : l10n.noMatches,
-                      ),
-                    )
+                  ? Center(child: Text(emptyText))
                   : ListView.builder(
                       padding: const EdgeInsets.only(bottom: 88),
                       itemCount: items.length,

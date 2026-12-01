@@ -57,5 +57,9 @@
   "tabMine": "My",
   "organizerLabel": "Organizer",
   "tabHistory": "History",
-  "noHistory": "No past matches yet"
+  "noHistory": "No past matches yet",
+  "filtersTitle": "Filters",
+  "resetFilters": "Reset",
+  "done": "Done",
+  "noMatchesForFilters": "No matches for these filters"
 }
