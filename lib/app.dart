@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:matchup/core/router/app_router.dart';
+import 'package:matchup/core/theme/app_theme.dart';
 import 'package:matchup/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -18,6 +19,9 @@ class MatchUpApp extends ConsumerWidget {
         ...GlobalMaterialLocalizations.delegates,
       ],
       supportedLocales: AppLocalizations.supportedLocales,
+      theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      themeMode: ThemeMode.system,
     );
   }
 }
