@@ -110,7 +110,7 @@ npm install
 npm test
 ```
 
-GitHub Actions runs `flutter analyze` and `flutter test` on every pull request.
+GitHub Actions runs `flutter analyze` , `flutter test` and the security rules tests on every pull request.
 
 ## Known limitations
 
@@ -123,4 +123,3 @@ GitHub Actions runs `flutter analyze` and `flutter test` on every pull request.
 
 - A venues collection with city and court filters
 - Seat selection
-- Run the rules tests in CI
